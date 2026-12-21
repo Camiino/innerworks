@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Inner Works Uploader: diagrams</title>
+<style>
+body{font:16px/1.4 system-ui,sans-serif;color:#1d1d2b;margin:24px 40px;background:#fff}
+h2{margin:8px 0 14px;font-size:22px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.b{border:2px solid #1d1d2b;border-radius:10px;padding:10px 12px;min-width:150px;text-align:center;background:#fdf1f6}
+.b small{display:block;color:#555;font-size:12.5px;margin-top:3px}
+.g{background:#eef4ff;border-color:#2f5fd0}
+.y{background:#fff3d6;border-color:#c98a00}
+.a{font-size:26px;color:#d63a7a}
+section{margin-bottom:26px}
+p.n{color:#555;font-size:13px;margin:10px 0 0}
+</style></head><body>
+<section id="arch">
+<h2>Architecture: Inner Works Uploader</h2>
+<div class="row">
+ <div class="b">GitHub Actions (private repo)<small>daily schedule, 09:30 Berlin</small></div><div class="a">&rarr;</div>
+ <div class="b">Video pipeline<small>script, voice, animation, subtitles; produces video.mp4 + meta.json</small></div><div class="a">&rarr;</div>
+ <div class="b">Uploader (youtube_upload.py)<small>reads encrypted refresh token from repo secrets</small></div><div class="a">&rarr;</div>
+ <div class="b g">Google OAuth 2.0<small>token endpoint, scope youtube.upload</small></div><div class="a">&rarr;</div>
+ <div class="b y">YouTube Data API v3<small>videos.insert (resumable), 2 calls/day</small></div><div class="a">&rarr;</div>
+ <div class="b">Own channels<small>Inner Works (EN), Innenleben (DE)</small></div>
+</div>
+<p class="n">No viewer or third-party data is read or stored. Only stored credential: the operator's own OAuth refresh token, encrypted. No other API methods are called.</p>
+</section>
+<section id="flow">
+<h2>User flow (single user: the channel owner)</h2>
+<div class="row">
+ <div class="b">1. Owner opens consent link once per channel</div><div class="a">&rarr;</div>
+ <div class="b g">2. Google consent screen<small>picks own brand channel, grants youtube.upload</small></div><div class="a">&rarr;</div>
+ <div class="b">3. Code exchanged for refresh token<small>stored encrypted in private repo</small></div><div class="a">&rarr;</div>
+ <div class="b">4. Daily run uploads the new episode<small>title, description, tags, Education, not made for kids, synthetic-media disclosure</small></div><div class="a">&rarr;</div>
+ <div class="b y">5. Video live on own channel</div><div class="a">&rarr;</div>
+ <div class="b">6. Access revocable any time<small>myaccount.google.com/permissions</small></div>
+</div>
+</section>
+</body></html>
